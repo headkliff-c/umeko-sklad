@@ -1,5 +1,5 @@
 // открывает приложение без интернета. Версию подставляет сборка
-const V='sklad-20261230193059',CDN='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';
+const V='sklad-20261230201333',CDN='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>Promise.all(['./',CDN].map(u=>fetch(u,{cache:'reload',mode:'cors'}).then(r=>r.ok&&c.put(u,r)).catch(()=>{})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET')return;
